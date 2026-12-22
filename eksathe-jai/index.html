@@ -166,7 +166,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <h3>নিষেধ</h3>
 <ul>
 <li>এটা ডেটিংয়ের জায়গা নয়। কারো ছবি, বয়স বা ছেলে না মেয়ে, এসব আগে জানানো বা জানতে চাওয়া যাবে না।</li>
-<li>নিজে লিখে চ্যাট করা যাবে না। শুধু তিনটা তৈরি বার্তা পাঠানো যাবে: আমি পৌঁছেছি, ৫ মিনিট দেরি হবে, কোথায় দাঁড়িয়ে আছো।</li>
+<li>নিজে লিখে চ্যাট করা যাবে না। দল তৈরি হলে শুধু যাওয়া নিয়ে তৈরি বার্তা পাঠানো যাবে, যেমন আমি তৈরি, পথে আছি, আর ৫ মিনিট লাগবে, আমি পৌঁছেছি, কোথায় দাঁড়িয়ে আছো। অন্য বিষয়ে কথা, পরিচয় জানতে চাওয়া বা নিজে লিখে চ্যাট করা যাবে না।</li>
 <li>ফোন নম্বর, লিংক বা ব্যক্তিগত তথ্য দেওয়া যাবে না।</li>
 <li>কারো সঙ্গে খারাপ আচরণ করলে রিপোর্ট ও ব্লক করা যাবে, রেটিং কমবে, দলে সুযোগ কমবে।</li>
 </ul>
@@ -261,14 +261,16 @@ function renderMine(){
   <div class="meta">${j.date}, ${a.time}, ${a.spots[0]}</div>
   <div class="count">${bn(group.length)} জন হয়েছে। ${formed?"দল তৈরি, দলের কোড: "+gcode:"আর "+bn(3-group.length)+" জন হলেই দল হবে"}</div>
   <div class="meta">দলের সদস্য: ${group.map(g=>g.code).join(", ")}</div>
-  ${formed?`<div class="preset">${["আমি পৌঁছেছি","৫ মিনিট দেরি হবে","কোথায় দাঁড়িয়ে আছো"].map(m=>`<button onclick="preset('${m}')">${m}</button>`).join("")}</div>
+  ${formed?`<div class="note" style="margin:12px 0"><b>শুধু যাওয়া নিয়ে কথা</b><br><span class="small">এখানে শুধু তৈরি হওয়া, রওনা, কতদূর, পৌঁছানো নিয়ে কথা হবে। অন্য কোনো বিষয়ে কথা নয়, পরিচয় জানতে চাওয়া নয়। নিজে লিখে পাঠানো যায় না, নিচের তৈরি বার্তাগুলোই শুধু পাঠানো যাবে।</span>
+  <div class="preset">${["আমি তৈরি","বাসা থেকে বের হচ্ছি","পথে আছি","আর ৫ মিনিট লাগবে","আর ১০ মিনিট লাগবে","আমি পৌঁছেছি","কোথায় দাঁড়িয়ে আছো","আমি অপেক্ষা করছি","জরুরি কারণে আসতে পারব না"].map(m=>`<button onclick="preset('${m}')">${m}</button>`).join("")}</div>
+  ${DB.get("msgs",[]).slice(-5).map(x=>`<div class="small">${x.code}: ${x.m}</div>`).join("")}</div>
   <button class="btn ghost" onclick="checkIn('${j.act}','${j.date}')">চেক-ইন: আমি পৌঁছেছি</button><div style="height:8px"></div>
   <button class="btn ghost" onclick="checkOut('${j.act}','${j.date}')">চেক-আউট: শেষ হয়েছে</button>`:""}
   <div style="height:8px"></div>
   <button class="btn ghost" onclick="leaveAct('${j.act}','${j.date}')">দল থেকে সরে যাও</button></div>`}).join("");
  document.getElementById("mineBox").innerHTML=h;
 }
-function preset(m){const msgs=DB.get("msgs",[]);msgs.push({m,at:Date.now(),code:myCode()});DB.set("msgs",msgs);alert("বার্তা পাঠানো হয়েছে: "+m)}
+function preset(m){const msgs=DB.get("msgs",[]);msgs.push({m,at:Date.now(),code:myCode()});DB.set("msgs",msgs);renderMine()}
 function checkIn(act,date){const c=DB.get("checkins",[]);c.push({act,date,code:myCode(),start:Date.now()});DB.set("checkins",c);alert("চেক-ইন হয়েছে। শুরু সময়ের হিসাব রাখা হয়েছে।")}
 function checkOut(act,date){
  const c=DB.get("checkins",[]);const r=c.find(x=>x.act===act&&x.date===date&&x.code===myCode()&&!x.end);
