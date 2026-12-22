@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>একসাথে যাই: রাজশাহীতে ছোট দলে যাওয়া</title>
+<meta name="description" content="একা না গিয়ে তিন থেকে সাতজনের ছোট দলে সকালের হাঁটা, লাইব্রেরি, চা, বাজার আর পিৎজা ভাগ। রাজশাহী।">
+<style>
+:root{--ink:#1d2a24;--muted:#5c6b62;--bg:#f7f5ef;--card:#fffdf8;--line:#e2ddd0;--accent:#1f6f4a;--accent2:#b7791f;--soft:#eaf2ec}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid transparent;background:none;font:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--soft);border-color:var(--line);font-weight:700}
+.hero{padding:44px 0 10px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:0 0 10px}
+.hero p{color:var(--muted);max-width:640px;margin:0}
+.strip{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.days{display:flex;gap:8px;margin:18px 0}
+.days button{font:inherit;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.days button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:8px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 4px;font-size:19px}
+.meta{color:var(--muted);font-size:14px}
+.count{margin:12px 0;font-weight:700;color:var(--accent)}
+.btn{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-weight:700;width:100%}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+a.map{color:var(--accent2);font-size:14px}
+section.page{display:none;padding:26px 0 50px}
+section.page.on{display:block}
+h2{margin-top:0}
+label{display:block;margin:14px 0 6px;font-weight:700}
+input,textarea,select{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.small{font-size:14px;color:var(--muted)}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.preset button{font:inherit;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:7px 14px;cursor:pointer}
+code.big{font-size:20px;font-weight:800;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo">একসাথে যাই</div>
+<nav id="nav">
+<button data-p="home" class="on">কাজগুলো</button>
+<button data-p="mine">আমার দল</button>
+<button data-p="exp">অভিজ্ঞতা</button>
+<button data-p="sug">পরামর্শ</button>
+<button data-p="rules">নিয়মাবলী</button>
+</nav></div></header>
+
+<main class="wrap">
+<section class="page on" id="p-home">
+<div class="hero">
+<h1>একা না গিয়ে ছোট দলে যাও</h1>
+<p>সকালের হাঁটা, লাইব্রেরি, চা, বাজার, পিৎজা ভাগ। রাজশাহীতে নির্দিষ্ট জায়গা আর নির্দিষ্ট সময়ে তিন থেকে সাতজনের দল। দুজনে কখনোই নয়।</p>
+<div class="strip">
+<span class="pill">কমপক্ষে ৩ জন, সর্বোচ্চ ৭ জন</span>
+<span class="pill">ছবি, বয়স, পরিচয় আগে দেখা যাবে না</span>
+<span class="pill">তোমার কোডই তোমার পরিচয়</span>
+</div>
+</div>
+<div class="days" id="days"></div>
+<div class="grid" id="cards"></div>
+<p class="small">একটা কাজ বেছে নিলেই হবে, সব করতে হবে না। আজ থেকে দুই দিন পর পর্যন্ত আগে থেকে নিশ্চিত করা যায়। দল না হলে যাওয়া হবে না, সেটা আগেই জানা যাবে।</p>
+</section>
+
+<section class="page" id="p-mine">
+<h2>আমার দল আর আমার কোড</h2>
+<div id="mineBox"></div>
+</section>
+
+<section class="page" id="p-exp">
+<h2>সবার অভিজ্ঞতা</h2>
+<p class="small">শুধু যারা সত্যিই গিয়ে চেক-ইন করেছে তারাই অভিজ্ঞতা লিখতে পারে। সবাই পড়তে পারে। ফোন নম্বর বা লিংক লেখা যাবে না।</p>
+<div id="expList"></div>
+<label for="expText">তোমার অভিজ্ঞতা</label>
+<textarea id="expText" rows="3" placeholder="কেমন লাগল, দলটা কেমন ছিল"></textarea>
+<div style="height:10px"></div>
+<button class="btn" id="expBtn">অভিজ্ঞতা যোগ করো</button>
+<p class="small" id="expMsg"></p>
+</section>
+
+<section class="page" id="p-sug">
+<h2>আপনার পরামর্শ আমাদের প্রতি</h2>
+<p class="small">ওয়েবসাইটটা আরও ভালো করতে আপনার পরামর্শ লিখুন। ছোট করে লিখলেই হবে।</p>
+<label for="sugText">পরামর্শ</label>
+<textarea id="sugText" rows="4"></textarea>
+<div style="height:10px"></div>
+<button class="btn" id="sugBtn">পরামর্শ পাঠাও</button>
+<p class="small" id="sugMsg"></p>
+</section>
+
+<section class="page" id="p-rules">
+<h2>নিয়মাবলী</h2>
+<h3>কীভাবে কাজ করে</h3>
+<ul>
+<li>প্রথমে দিন বেছে নাও: আজ, কাল বা পরশু। দুই দিন আগে পর্যন্ত নিশ্চিত করা যায়।</li>
+<li>তারপর একটা কাজ বেছে নাও। প্রতিটা কাজের জায়গা আর সময় নির্দিষ্ট।</li>
+<li>"আমি যাব" বোতামে চাপ দিলে তোমার নিজের স্থায়ী কোড তৈরি হবে। এই কোডই তোমার পরিচয়, সবসময় একই থাকবে।</li>
+<li>তিনজন হলেই দল তৈরি হবে, সর্বোচ্চ সাতজন। দুজনে কখনোই দল হবে না। দল না হলে যাওয়া হবে না।</li>
+<li>দল তৈরি হলে দলের আলাদা কোড দেখাবে। জায়গায় গিয়ে নিজের কোড বললেই চেনা যাবে।</li>
+<li>পৌঁছে চেক-ইন বোতামে চাপ দাও, শেষ হলে চেক-আউট। এতে শুরু আর শেষের সময়ের হিসাব থাকে।</li>
+<li>কাজ শেষে উপস্থিতি আর রেটিং দেওয়া যাবে। কে কতবার সত্যিই এসেছে আর তার রেটিং কত, তা দলের পাশে দেখা যাবে।</li>
+</ul>
+<h3>কোন বোতামে কী হবে</h3>
+<ul>
+<li>কাজগুলো: সব কাজের তালিকা।</li>
+<li>আমার দল: তোমার কোড, তোমার দল, চেক-ইন আর তৈরি বার্তা।</li>
+<li>অভিজ্ঞতা: অন্যদের অভিজ্ঞতা পড়া আর নিজেরটা লেখা।</li>
+<li>পরামর্শ: ওয়েবসাইট ভালো করার পরামর্শ পাঠানো।</li>
+<li>নিয়মাবলী: এই পৃষ্ঠা।</li>
+</ul>
+<h3>করণীয়</h3>
+<ul>
+<li>নির্দিষ্ট জায়গায় ঠিক সময়ে পৌঁছাও।</li>
+<li>আসতে না পারলে আগেই দল থেকে সরে যাও, যাতে অন্যরা জানতে পারে।</li>
+<li>খরচের কাজে, যেমন পিৎজা আর চা, যাওয়ার আগেই নিজের ভাগ নিশ্চিত করো। এখন কোনো টাকা নেওয়া হয় না, শুধু নিশ্চিত করা হয়।</li>
+</ul>
+<h3>নিষেধ</h3>
+<ul>
+<li>এটা ডেটিংয়ের জায়গা নয়। কারো ছবি, বয়স বা ছেলে না মেয়ে, এসব আগে জানানো বা জানতে চাওয়া যাবে না।</li>
+<li>নিজে লিখে চ্যাট করা যাবে না। শুধু তিনটা তৈরি বার্তা পাঠানো যাবে: আমি পৌঁছেছি, ৫ মিনিট দেরি হবে, কোথায় দাঁড়িয়ে আছো।</li>
+<li>ফোন নম্বর, লিংক বা ব্যক্তিগত তথ্য দেওয়া যাবে না।</li>
+<li>কারো সঙ্গে খারাপ আচরণ করলে রিপোর্ট ও ব্লক করা যাবে, রেটিং কমবে, দলে সুযোগ কমবে।</li>
+</ul>
+<h3>শর্তাবলী</h3>
+<ul>
+<li>বয়স ১৮ বা তার বেশি হতে হবে।</li>
+<li>সবাই প্রকাশ্য জায়গায় নিজের দায়িত্বে দেখা করবে।</li>
+<li>এই ওয়েবসাইট শুধু তিন থেকে সাতজনের দল তৈরি করে দেয়। সদস্যদের আচরণের জন্য আয়োজক দায়ী নয়।</li>
+<li>প্ল্যাটফর্ম কোনো টাকা নেয় না, টাকা লেনদেনও করে না।</li>
+<li>নিরাপত্তার জন্য কোড, চেক-ইন, চেক-আউট আর রেটিংয়ের হিসাব রাখা হয়।</li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap">একসাথে যাই, রাজশাহী। একা না গিয়ে ছোট দলে যাও।</div></footer>
+
+<script>
+/* Data layer: localStorage now, plug Firebase/Supabase here later. See README. */
+const DB={
+ get(k,d){try{return JSON.parse(localStorage.getItem("ej_"+k))??d}catch(e){return d}},
+ set(k,v){localStorage.setItem("ej_"+k,JSON.stringify(v))}
+};
+const SPOTS={
+ walk:["রাজশাহী বিশ্ববিদ্যালয় কাজলা গেট","তালাইমারি মোড় পুলিশ বক্স","ভদ্রা মোড়","বাটার মোড়"],
+ library:["বাতিঘর রাজশাহী","পাণ্ডুলিপি লাইব্রেরি, বাটার মোড়"],
+ tea:["রাজশাহী বিশ্ববিদ্যালয় পরিবহন মার্কেট","তালাইমারি মোড়","বাটার মোড়","ভদ্রা লেক"],
+ bazaar:["তালাইমারি বাজার","বিনোদপুর বাজার","ভদ্রা বাজার","সাহেব বাজার কাঁচা বাজার"],
+ pizza:["সাহেব বাজার, রাজশাহী"]
+};
+const ACTS=[
+ {id:"walk",name:"সকালের হাঁটা",time:"সকাল ৭টা",spots:SPOTS.walk,paid:false,desc:"ভোরে একসাথে হাঁটা। দল থাকলে সকালে ওঠা হয়।"},
+ {id:"library",name:"লাইব্রেরি যাই",time:"বিকেল ৪টা",spots:SPOTS.library,paid:false,desc:"বইয়ের জায়গায় একসাথে যাওয়া।"},
+ {id:"tea",name:"চা খাই",time:"বিকেল ৪টা",spots:SPOTS.tea,paid:true,desc:"একা চা খেতে বিরক্ত লাগলে দলে যাও। নিজের ভাগ আগে নিশ্চিত করতে হবে, এখন টাকা নেওয়া হয় না।"},
+ {id:"bazaar",name:"বাজার করি",time:"সকাল ৯টা",spots:SPOTS.bazaar,paid:false,desc:"বাজার একা করতে বিরক্ত লাগলে দলে যাও।"},
+ {id:"pizza",name:"পিৎজা ভাগ",time:"সন্ধ্যা ৭টা",spots:SPOTS.pizza,paid:true,desc:"ছয় স্লাইস, তিনজন হলে জনপ্রতি দুই স্লাইস। নিজের ভাগ আগে নিশ্চিত করতে হবে, এখন টাকা নেওয়া হয় না।"}
+];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const mapLink=s=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s+", রাজশাহী");
+let dayOffset=0;
+function dateKey(off){const d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)}
+function myCode(){
+ let c=DB.get("code",null);
+ if(!c){const w=["পদ্মা","আম","নদী","সকাল","চা","বই","হাঁটা","মাঠ"];c=w[Math.floor(Math.random()*w.length)]+" "+bn(10+Math.floor(Math.random()*89));DB.set("code",c)}
+ return c;
+}
+function joins(){return DB.get("joins",[])}
+function saveJoins(j){DB.set("joins",j)}
+function renderDays(){
+ const labels=["আজ","কাল","পরশু"];
+ document.getElementById("days").innerHTML=labels.map((l,i)=>`<button class="${i===dayOffset?'on':''}" onclick="dayOffset=${i};renderDays();renderCards()">${l}</button>`).join("");
+}
+function renderCards(){
+ const dk=dateKey(dayOffset), js=joins();
+ document.getElementById("cards").innerHTML=ACTS.map(a=>{
+  const mine=js.filter(j=>j.act===a.id&&j.date===dk);
+  const joined=mine.some(j=>j.code===DB.get("code",null));
+  const n=mine.length;
+  const status=n>=3?"দল তৈরি হয়েছে":("আর "+bn(3-n)+" জন হলেই দল হবে");
+  return `<div class="card"><h3>${a.name}</h3>
+  <div class="meta">${a.time}</div><p class="small">${a.desc}</p>
+  <div class="meta">জায়গা:<br>${a.spots.map(s=>`${s} <a class="map" target="_blank" rel="noopener" href="${mapLink(s)}">মানচিত্রে দেখো</a>`).join("<br>")}</div>
+  <div class="count">${bn(n)} জন হয়েছে, সর্বোচ্চ ৭ জন। ${status}</div>
+  ${a.paid?`<label style="font-weight:400"><input type="checkbox" id="share-${a.id}" style="width:auto"> আমি নিজের ভাগ দিতে নিশ্চিত করছি</label>`:""}
+  <label style="font-weight:400"><input type="checkbox" id="age-${a.id}" style="width:auto"> আমার বয়স ১৮ বা তার বেশি</label>
+  <div style="height:8px"></div>
+  <button class="btn" ${joined||n>=7?"disabled":""} onclick="joinAct('${a.id}')">${joined?"তুমি দলে আছো":(n>=7?"জায়গা শেষ":"আমি যাব")}</button>
+  </div>`}).join("");
+}
+function joinAct(id){
+ const a=ACTS.find(x=>x.id===id);
+ if(!document.getElementById("age-"+id).checked){alert("বয়স ১৮ বা তার বেশি হতে হবে।");return}
+ if(a.paid&&!document.getElementById("share-"+id).checked){alert("নিজের ভাগ আগে নিশ্চিত করো। এখন কোনো টাকা নেওয়া হয় না।");return}
+ const js=joins(),dk=dateKey(dayOffset);
+ if(js.filter(j=>j.act===id&&j.date===dk).length>=7){alert("জায়গা শেষ।");return}
+ js.push({act:id,date:dk,code:myCode(),at:Date.now()});saveJoins(js);renderCards();renderMine();
+ alert("তুমি দলে যোগ দিয়েছ। তোমার কোড: "+myCode());
+}
+function renderMine(){
+ const code=DB.get("code",null),js=joins().filter(j=>j.code===code);
+ const stats=DB.get("stats",{came:0,rating:"নতুন"});
+ let h=code?`<div class="note">তোমার কোড: <code class="big">${code}</code><br><span class="small">এই কোডই তোমার পরিচয়। জায়গায় গিয়ে এই কোড বলবে। তুমি আগে ${bn(stats.came)} বার সত্যিই এসেছ। রেটিং: ${stats.rating}</span></div>`
+ :`<div class="note">এখনো তোমার কোড তৈরি হয়নি। কোনো কাজে "আমি যাব" চাপলেই কোড তৈরি হবে।</div>`;
+ if(!js.length)h+=`<p class="small">তুমি এখনো কোনো দলে যোগ দাওনি।</p>`;
+ h+=js.map(j=>{
+  const a=ACTS.find(x=>x.id===j.act);
+  const group=joins().filter(x=>x.act===j.act&&x.date===j.date);
+  const formed=group.length>=3;
+  const gcode="দল "+bn((j.act.length*7+j.date.length*13)%90+10);
+  return `<div class="card" style="margin-bottom:14px"><h3>${a.name}</h3>
+  <div class="meta">${j.date}, ${a.time}, ${a.spots[0]}</div>
+  <div class="count">${bn(group.length)} জন হয়েছে। ${formed?"দল তৈরি, দলের কোড: "+gcode:"আর "+bn(3-group.length)+" জন হলেই দল হবে"}</div>
+  <div class="meta">দলের সদস্য: ${group.map(g=>g.code).join(", ")}</div>
+  ${formed?`<div class="preset">${["আমি পৌঁছেছি","৫ মিনিট দেরি হবে","কোথায় দাঁড়িয়ে আছো"].map(m=>`<button onclick="preset('${m}')">${m}</button>`).join("")}</div>
+  <button class="btn ghost" onclick="checkIn('${j.act}','${j.date}')">চেক-ইন: আমি পৌঁছেছি</button><div style="height:8px"></div>
+  <button class="btn ghost" onclick="checkOut('${j.act}','${j.date}')">চেক-আউট: শেষ হয়েছে</button>`:""}
+  <div style="height:8px"></div>
+  <button class="btn ghost" onclick="leaveAct('${j.act}','${j.date}')">দল থেকে সরে যাও</button></div>`}).join("");
+ document.getElementById("mineBox").innerHTML=h;
+}
+function preset(m){const msgs=DB.get("msgs",[]);msgs.push({m,at:Date.now(),code:myCode()});DB.set("msgs",msgs);alert("বার্তা পাঠানো হয়েছে: "+m)}
+function checkIn(act,date){const c=DB.get("checkins",[]);c.push({act,date,code:myCode(),start:Date.now()});DB.set("checkins",c);alert("চেক-ইন হয়েছে। শুরু সময়ের হিসাব রাখা হয়েছে।")}
+function checkOut(act,date){
+ const c=DB.get("checkins",[]);const r=c.find(x=>x.act===act&&x.date===date&&x.code===myCode()&&!x.end);
+ if(r){r.end=Date.now();DB.set("checkins",c)}
+ const s=DB.get("stats",{came:0,rating:"নতুন"});s.came+=1;s.rating=s.came>=3?"ভালো":"নতুন";DB.set("stats",s);
+ alert("চেক-আউট হয়েছে। ধন্যবাদ, তোমার উপস্থিতি যোগ হয়েছে।");renderMine();
+}
+function leaveAct(act,date){saveJoins(joins().filter(j=>!(j.act===act&&j.date===date&&j.code===myCode())));renderCards();renderMine()}
+function renderExp(){
+ const ex=DB.get("experiences",[]);
+ document.getElementById("expList").innerHTML=ex.length?ex.map(e=>`<div class="note"><b>${e.code}</b><br>${e.text}</div>`).join(""):`<p class="small">এখনো কেউ অভিজ্ঞতা লেখেনি। প্রথম দল গেলেই এখানে লেখা আসবে।</p>`;
+}
+document.getElementById("expBtn").onclick=()=>{
+ const t=document.getElementById("expText").value.trim(),msg=document.getElementById("expMsg");
+ if(!DB.get("checkins",[]).some(c=>c.code===DB.get("code",null))){msg.textContent="শুধু যারা সত্যিই গিয়ে চেক-ইন করেছে তারাই অভিজ্ঞতা লিখতে পারে।";return}
+ if(!t)return;
+ if(/(\+?880|01)[0-9]{9}|https?:\/\//.test(t)){msg.textContent="ফোন নম্বর বা লিংক লেখা যাবে না।";return}
+ const ex=DB.get("experiences",[]);ex.unshift({code:myCode(),text:t.replace(/</g,"&lt;")});DB.set("experiences",ex);
+ document.getElementById("expText").value="";msg.textContent="ধন্যবাদ, তোমার অভিজ্ঞতা যোগ হয়েছে।";renderExp();
+};
+document.getElementById("sugBtn").onclick=()=>{
+ const t=document.getElementById("sugText").value.trim();if(!t)return;
+ const s=DB.get("suggestions",[]);s.unshift({text:t,at:Date.now()});DB.set("suggestions",s);
+ document.getElementById("sugText").value="";document.getElementById("sugMsg").textContent="ধন্যবাদ, তোমার পরামর্শ পাঠানো হয়েছে।";
+};
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+b.dataset.p));
+ renderMine();renderExp();
+});
+renderDays();renderCards();renderMine();renderExp();
+</script>
+</body>
+</html>
