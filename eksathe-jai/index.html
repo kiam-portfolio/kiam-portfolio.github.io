@@ -11,10 +11,11 @@
 header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800;color:var(--accent)}
+.logo{font-size:30px;font-weight:800;color:#fff;background:var(--accent);border:2px solid #14532d;border-radius:14px;padding:8px 18px 10px;line-height:1.25;box-shadow:0 3px 10px rgba(31,111,74,.25);letter-spacing:.2px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{border:1px solid transparent;background:none;font:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
 nav button.on{background:var(--soft);border-color:var(--line);font-weight:700}
+nav button.rules-link{border-color:var(--accent2);color:#8a5a12;background:#fdf3df;font-weight:800}
 .hero{padding:44px 0 10px}
 .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:0 0 10px}
 .hero p{color:var(--muted);max-width:640px;margin:0}
@@ -24,7 +25,14 @@ nav button.on{background:var(--soft);border-color:var(--line);font-weight:700}
 .days button{font:inherit;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 .days button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:8px 0 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.hot{border:2px solid #e4572e;background:#fff4ec;box-shadow:0 4px 16px rgba(228,87,46,.18)}
+.card.hot .count{color:#c2410c}
+.card.joined{border:3px solid var(--accent);background:#e7f4ec;box-shadow:0 4px 16px rgba(31,111,74,.22)}
+.card.joined .count{color:var(--accent)}
+.card .badge{position:absolute;top:14px;right:14px;background:#d92d20;color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(217,45,32,.35);white-space:nowrap}
+.card .badge.formed{background:var(--accent);box-shadow:0 2px 8px rgba(31,111,74,.35)}
+.card.has-badge h3{padding-right:150px}
 .card h3{margin:0 0 4px;font-size:19px}
 .meta{color:var(--muted);font-size:14px}
 .count{margin:12px 0;font-weight:700;color:var(--accent)}
@@ -48,7 +56,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width:640px){
  .wrap{padding:0 16px}
  .bar{padding:10px 0;gap:8px}
- .logo{font-size:20px}
+ .logo{font-size:27px;padding:7px 16px 9px}
  nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
  nav::-webkit-scrollbar{display:none}
  nav button{flex:0 0 auto;min-height:48px;padding:12px 16px;font-size:16px}
@@ -57,7 +65,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .hero p{font-size:16px}
  .strip{gap:8px;margin:18px 0}
  .pill{padding:8px 12px}
- .days{position:sticky;top:104px;background:var(--bg);padding:8px 0;z-index:4}
+ .days{position:sticky;top:128px;background:var(--bg);padding:8px 0;z-index:4}
  .days button{flex:1;min-height:52px;padding:12px 8px;font-size:16px}
  .grid{grid-template-columns:1fr;gap:14px}
  .card{padding:18px;border-radius:14px}
@@ -70,6 +78,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
  input,textarea,select{font-size:16px;padding:14px}
  section.page{padding:22px 0 44px}
+ .card .badge{font-size:15px;padding:7px 13px;top:12px;right:12px}
+ .card.has-badge h3{padding-right:155px}
 }
 </style>
 </head>
@@ -81,7 +91,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <button data-p="mine">আমার দল</button>
 <button data-p="exp">অভিজ্ঞতা</button>
 <button data-p="sug">পরামর্শ</button>
-<button data-p="rules">নিয়মাবলী</button>
+<button data-p="rules" class="rules-link">কীভাবে কাজ করে ও নিয়মাবলী</button>
 </nav></div></header>
 
 <main class="wrap">
@@ -94,6 +104,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <span class="pill">ছবি, বয়স, পরিচয় আগে দেখা যাবে না</span>
 <span class="pill">তোমার কোডই তোমার পরিচয়</span>
 </div>
+<button class="btn ghost" style="max-width:360px" onclick="document.querySelector('[data-p=rules]').click()">নতুন? আগে দেখো কীভাবে কাজ করে</button>
 </div>
 <div class="days" id="days"></div>
 <div class="grid" id="cards"></div>
@@ -127,7 +138,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="page" id="p-rules">
-<h2>নিয়মাবলী</h2>
+<h2>কীভাবে কাজ করে ও নিয়মাবলী</h2>
 <h3>কীভাবে কাজ করে</h3>
 <ul>
 <li>প্রথমে দিন বেছে নাও: আজ, কাল বা পরশু। দুই দিন আগে পর্যন্ত নিশ্চিত করা যায়।</li>
@@ -144,7 +155,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <li>আমার দল: তোমার কোড, তোমার দল, চেক-ইন আর তৈরি বার্তা।</li>
 <li>অভিজ্ঞতা: অন্যদের অভিজ্ঞতা পড়া আর নিজেরটা লেখা।</li>
 <li>পরামর্শ: ওয়েবসাইট ভালো করার পরামর্শ পাঠানো।</li>
-<li>নিয়মাবলী: এই পৃষ্ঠা।</li>
+<li>কীভাবে কাজ করে ও নিয়মাবলী: এই পৃষ্ঠা, নতুন হলে আগে এটা পড়ো।</li>
 </ul>
 <h3>করণীয়</h3>
 <ul>
@@ -214,14 +225,16 @@ function renderCards(){
   const joined=mine.some(j=>j.code===DB.get("code",null));
   const n=mine.length;
   const status=n>=3?"দল তৈরি হয়েছে":("আর "+bn(3-n)+" জন হলেই দল হবে");
-  return `<div class="card"><h3>${a.name}</h3>
+  const badge=n>=3?`<span class="badge formed">দল তৈরি হয়েছে</span>`:(n>=1?`<span class="badge">আর মাত্র ${bn(3-n)} জন বাকি</span>`:"");
+  const cls="card"+(badge?" has-badge":"")+(joined?" joined":((n===1||n===2)?" hot":""));
+  return `<div class="${cls}">${badge}<h3>${a.name}</h3>
   <div class="meta">${a.time}</div><p class="small">${a.desc}</p>
   <div class="meta">জায়গা:<br>${a.spots.map(s=>`${s} <a class="map" target="_blank" rel="noopener" href="${mapLink(s)}">মানচিত্রে দেখো</a>`).join("<br>")}</div>
   <div class="count">${bn(n)} জন হয়েছে, সর্বোচ্চ ৭ জন। ${status}</div>
   ${a.paid?`<label style="font-weight:400"><input type="checkbox" id="share-${a.id}" style="width:auto"> আমি নিজের ভাগ দিতে নিশ্চিত করছি</label>`:""}
   <label style="font-weight:400"><input type="checkbox" id="age-${a.id}" style="width:auto"> আমার বয়স ১৮ বা তার বেশি</label>
   <div style="height:8px"></div>
-  <button class="btn" ${joined||n>=7?"disabled":""} onclick="joinAct('${a.id}')">${joined?"তুমি দলে আছো":(n>=7?"জায়গা শেষ":"আমি যাব")}</button>
+  <button class="btn" ${joined||n>=7?"disabled":""} onclick="joinAct('${a.id}')">${joined?"✓ তুমি এই কাজে যোগ দিয়েছ":(n>=7?"জায়গা শেষ":"আমি যাব")}</button>
   </div>`}).join("");
 }
 function joinAct(id){
