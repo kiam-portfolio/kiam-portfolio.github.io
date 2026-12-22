@@ -44,6 +44,33 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 .preset{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .preset button{font:inherit;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:7px 14px;cursor:pointer}
 code.big{font-size:20px;font-weight:800;color:var(--accent)}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:640px){
+ .wrap{padding:0 16px}
+ .bar{padding:10px 0;gap:8px}
+ .logo{font-size:20px}
+ nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:0 0 auto;min-height:48px;padding:12px 16px;font-size:16px}
+ .hero{padding:28px 0 6px}
+ .hero h1{font-size:32px}
+ .hero p{font-size:16px}
+ .strip{gap:8px;margin:18px 0}
+ .pill{padding:8px 12px}
+ .days{position:sticky;top:104px;background:var(--bg);padding:8px 0;z-index:4}
+ .days button{flex:1;min-height:52px;padding:12px 8px;font-size:16px}
+ .grid{grid-template-columns:1fr;gap:14px}
+ .card{padding:18px;border-radius:14px}
+ .card h3{font-size:20px}
+ .meta,.small{font-size:15px}
+ a.map{display:inline-block;padding:6px 2px}
+ .btn{min-height:54px;padding:14px 18px;font-size:17px}
+ .preset button{min-height:48px;padding:12px 16px;font-size:15px}
+ label{padding:6px 0}
+ input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+ input,textarea,select{font-size:16px;padding:14px}
+ section.page{padding:22px 0 44px}
+}
 </style>
 </head>
 <body>
